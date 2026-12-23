@@ -1,0 +1,17 @@
+PC-9510 LOCAL QFT OVERHEAD PARTIAL RESULT VERIFIED
+flint_dps: 80
+bundle: solve_cpp_sha256=0419f85cd9fb6a78 shards=16 raw_bytes=194384 gz_bytes=30220
+shard_audit: rows=768 max_p_err=5.00e-09 max_ci_err=5.00e-09 max_peff_err=4.94e-09
+audit_bugs: k_zero_codes=bb_180_9x10,bb_90_9x5 bb_288_K=16 toric_r1_idle=2 hgp_n18_r1_p15_pL=1.00000
+lemma1_1_svd: 6/6 PASS (chis=[2, 2, 4, 4, 4, 6])
+toric_cut_rank: L4=(14,168) L6=(22,440) L8=(30,840) L10=(38,1368)
+planar_surface_sharpness: L3=3.2000 L5=3.5556 L7=3.6923 L9=3.7647 limit=4.0000
+buggy_bb_K: bb_72_6x6=12 bb_90_9x5=0 bb_144_12x6=12 bb_180_15x6=8 bb_180_9x10=0 bb_288_12x12=16
+corrected_bb_LB_r1: bb_72_12_6(K=12,d=6,chi=60/60,CNOT>=5.00) bb_90_8_10(K=8,d=10,chi=82/80,CNOT>=13.67) bb_108_8_10(K=8,d=10,chi=54/100,CNOT>=5.56) bb_144_12_12(K=12,d=12,chi=60/124,CNOT>=5.17) bb_288_12_18(K=12,d=18,chi=132/276,CNOT>=11.50)
+hgp_det_cut_frac: N100=0.750 N149=0.745 N225=0.871 N296=0.878 N400=0.917 N493=0.925
+theorem2_bpt: grid_cases=12/12 PASS const=48 dyn_const=768 toric_min_margin=237.04x bb72_margin=59719.68x
+theorem3_delta_star_k1: [0.1892896249, 0.1892896250]
+theorem3_T_crit_dep: p=0.01:[30.2066,30.2067](ceil=31) p=0.003:[101.1634,101.1635](ceil=102) p=0.0015:[202.5297,202.5298](ceil=203) p=0.001:[303.8960,303.8961](ceil=304) p=0.0001:[3040.7855,3040.7856](ceil=3041) p=0.00001:[30409.6803,30409.6804](ceil=30410)
+solve_cpp_p15_idle_cross_0p01: w4=93.99 w6=73.98 w7=63.98
+tamper_tests: 12/12 PASSED
+privacy_and_hygiene: PASS (files=9, 0 CRLF, 0 trailing ws, 0 draft markers, 0 private matches)

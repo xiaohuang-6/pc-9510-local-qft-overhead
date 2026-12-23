@@ -1,0 +1,69 @@
+{
+  "problem_id": "PC-009510",
+  "problem_title": "Space and time overhead of geometrically local quantum fault tolerance",
+  "claim": "partial result",
+  "problem_status": "open",
+  "summary": "Self-contained 2D-local stabilizer-measurement entanglement-rank cut-flux lower bounds (Theorem 1, sharp on the planar surface code), explicit-constant 2D Bravyi-Poulin-Terhal / Bravyi-Terhal and single-ancilla dynamic bounds (Theorem 2, tight in rho and w), exact unprotected idling depolarization ceiling and expander block-size cap (Theorem 3), plus a complete audit of 16 bundled solve.cpp simulation shards (768 MC rows) documenting 6 bugs/limitations and exact GF(2) cut-rank benchmarks on corrected Bravyi et al. (2024) BB codes and a deterministic HGP family.",
+  "theorems": [
+    {
+      "id": "Theorem 1",
+      "name": "Exact entanglement-rank cut-flux lower bound for 2D-local stabilizer measurement",
+      "key_identity": "chi_S(D_A, D_B) = rank_F2(H|_{D_A}) + rank_F2(H|_{D_B}) - rank_F2(H) = log2(SR)",
+      "planar_surface_cnot_limit": 4.0,
+      "svd_checks_passed": 6
+    },
+    {
+      "id": "Theorem 2",
+      "name": "Explicit-constant 2D BPT, BT, and single-ancilla dynamic bounds",
+      "bpt_inequality": "k * (d - 1)^2 <= 48 * rho^2 * w^4 * n",
+      "dynamic_single_ancilla_inequality": "(n / k) * T_EC^4 >= (d - 1)^2 / (768 * rho^2 * r^4)",
+      "bb288_w1_rho_half_ruled_out": {"lhs": 3468, "rhs": 3456}
+    },
+    {
+      "id": "Theorem 3",
+      "name": "Exact unprotected idling depolarization ceiling and expander block-size cap",
+      "delta_star_k1_interval": [0.1892896249, 0.1892896250],
+      "T_crit_dep": {
+        "0.01": {"lower": 30.2066, "upper": 30.2067, "ceil": 31},
+        "0.003": {"lower": 101.1634, "upper": 101.1635, "ceil": 102},
+        "0.0015": {"lower": 202.5297, "upper": 202.5298, "ceil": 203},
+        "0.001": {"lower": 303.8960, "upper": 303.8961, "ceil": 304},
+        "0.0001": {"lower": 3040.7855, "upper": 3040.7856, "ceil": 3041},
+        "0.00001": {"lower": 30409.6803, "upper": 30409.6804, "ceil": 30410}
+      }
+    }
+  ],
+  "bundled_simulation_audit": {
+    "solve_cpp_sha256": "0419f85cd9fb6a78",
+    "num_shards": 16,
+    "total_raw_bytes": 194384,
+    "total_gz_bytes": 30220,
+    "mc_rows_audited": 768,
+    "max_p_err": 5.00e-09,
+    "max_ci_err": 5.00e-09,
+    "max_peff_err": 4.94e-09,
+    "bugs_identified": [
+      "Wrong BB polynomials giving K=0 on bb_90_9x5 and bb_180_9x10",
+      "Wrong BB polynomial giving K=16 instead of 12 on bb_288_12x12 (and est_dist=10 vs 12 on bb_144_12x6)",
+      "Missing periodic torus wrap for BB codes in compute_routing_metrics",
+      "Greedy edge coloring charging idling_steps=2 on Toric plus heuristic SWAP contention multiplier",
+      "HGP est_dist computes min weight of an arbitrary RREF basis rather than code distance",
+      "Single-round phenomenological i.i.d. noise proxy with idle_rate=0.05 rather than multi-round circuit-level FT"
+    ]
+  },
+  "corrected_bb_codes_r1_cnot_lb": {
+    "bb_72_12_6": {"N": 72, "K": 12, "d_ref": 6, "chi_v": 60, "chi_h": 60, "T_CNOT_r1_LB": 5.00},
+    "bb_90_8_10": {"N": 90, "K": 8, "d_ref": 10, "chi_v": 82, "chi_h": 80, "T_CNOT_r1_LB": 13.67},
+    "bb_108_8_10": {"N": 108, "K": 8, "d_ref": 10, "chi_v": 54, "chi_h": 100, "T_CNOT_r1_LB": 5.56},
+    "bb_144_12_12": {"N": 144, "K": 12, "d_ref": 12, "chi_v": 60, "chi_h": 124, "T_CNOT_r1_LB": 5.17},
+    "bb_288_12_18": {"N": 288, "K": 12, "d_ref": 18, "chi_v": 132, "chi_h": 276, "T_CNOT_r1_LB": 11.50}
+  },
+  "verification": {
+    "script": "verify.sh",
+    "flint_dps": 80,
+    "tamper_tests_passed": 12,
+    "tamper_tests_total": 12,
+    "expected_output": "check_output.txt"
+  },
+  "open_gap": "Whether dynamic, multi-scale, inner-error-suppressed 2D-local FTQC with classical control time included can achieve S=O(1) with T=O(log(WD/eps)) or polylog(WD/eps) remains open."
+}
